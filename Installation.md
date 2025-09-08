@@ -10,4 +10,5 @@ Alternatively, install from source:
 ```bash
 git clone https://github.com/GanchengZhu/Pupilio-Python.git
 cd Pupilio-Python
-pip install .```
+pip install .
+```
