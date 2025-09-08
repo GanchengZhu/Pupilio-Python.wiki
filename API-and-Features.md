@@ -143,3 +143,76 @@ config.cali_mode = 5
 
 pupil_io = pupilio.Pupilio(config)
 ```
+
+# 2 Real-time face images through a UDP connection
+
+Please run the UDP sender first, then run the UDP reciever.
+
+## 2.1 UDP sender
+
+```Python
+from pupilio import Pupilio
+
+pi = Pupilio()
+pi.previewer_start('127.0.0.1', 8848)
+
+# do something here
+while True:
+    _key = input('Type anything here; then press ENTER to stop the previewing UDP server:\n')
+    if _key:
+        break
+
+# stop the previewing thread
+pi.previewer_stop()
+
+# release the tracker
+pi.release()
+```
+## 2.2 UDP reciever
+
+```Python
+
+import socket
+import numpy as np
+import cv2
+
+# open a socket
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+# specify the server address (local connection in this example)
+sock.bind(('127.0.0.1', 8848))
+
+# open a CV window to show the received face images
+cv2.namedWindow('Video', cv2.WINDOW_NORMAL)
+
+while True:
+    # send testing message to the UDP server
+    # message = b'Test message'
+    # sock.sendto(message, server_address)
+
+    # receive data
+    data, addr = sock.recvfrom(1024 * 1024)
+
+    # break when there is no data
+    if not data:
+        break
+
+    # data to images
+    np_data = np.frombuffer(data, np.uint8)
+    frame = cv2.imdecode(np_data, cv2.IMREAD_GRAYSCALE)
+
+    if frame is None:
+        print("Received invalid frame.")
+        continue
+
+    # show the captured frames
+    cv2.imshow('Video', frame)
+
+    # press Q/q to exit the script
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+sock.close()
+cv2.destroyAllWindows()
+```
+
