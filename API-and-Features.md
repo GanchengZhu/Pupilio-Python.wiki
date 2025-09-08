@@ -17,8 +17,6 @@ pupil_io = pupilio.Pupilio(config)
 
 ## 1.2 Customizing Calibration Images, Sounds, and Language Resources
 
-### 1.2.1 Modify calibration target properties
-
 Change the image and audio paths:
 
 ```Python
@@ -41,7 +39,7 @@ Adjust the animation frequency of the calibration target:
 config.cali_target_animation_frequency = 2
 ```
 
-### 1.2.2 Five-Point Calibration
+### 1.3 Five-Point Calibration
 
 The default mode uses two-point calibration. You can switch to five-point calibration:
 
@@ -49,13 +47,13 @@ The default mode uses two-point calibration. You can switch to five-point calibr
 config.cali_mode = 5
 ```
 
-### 1.2.3 Enable or Disable Saving of Validation Results
+### 1.4 Enable or Disable Saving of Validation Results
 
 ```Python
 config.enable_validation_result_saving = 1
 ```
 
-### 1.2.4 Gaze Simulation Mode
+### 1.5 Gaze Simulation Mode
 
 This mode allows the Pupilio Python package to run on any Windows computer, using the mouse as a substitute for gaze data.
 
@@ -63,7 +61,7 @@ This mode allows the Pupilio Python package to run on any Windows computer, usin
 config.simulation_mode = True
 ```
 
-### 1.2.5 Monocular Mode
+### 1.6 Monocular Mode
 
 ```Python
 config.active_eye = ActiveEye.LEFT_EYE
@@ -75,13 +73,13 @@ or
 config.active_eye = ActiveEye.RIGHT_EYE
 ```
 
-### 1.2.6 Disable Face Preview during Calibration
+### 1.7 Disable Face Preview during Calibration
 
 ```Python
 config.face_previewing = 0
 ```
 
-### 1.2.7 Disable Kappa Angle Verification
+### 1.8 Disable Kappa Angle Verification
 
 By default, Pupil.IO verifies the estimated kappa angle after calibration (1 = enabled).
 When set to 0, kappa verification is disabled, which is useful for users with strabismus.
@@ -90,7 +88,7 @@ When set to 0, kappa verification is disabled, which is useful for users with st
 config.enable_kappa_verification = 1
 ```
 
-### 1.2.8 Change Calibration Language Resources
+### 1.9 Change Calibration Language Resources
  
 Change the language of the calibration interface instructions.
 The lang parameter supports values like:
@@ -101,7 +99,7 @@ The default language is Simplified Chinese.
 config.instruction_language(lang='en-US')
 ```
 
-## 1.3 Example Code Snippet
+## 1.10 Example Code Snippet
 
 ```Python
 import pupilio
