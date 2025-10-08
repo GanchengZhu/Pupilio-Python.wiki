@@ -1,4 +1,4 @@
-Event detection
+Event detection using the I-DT algorithm.
 
 
 ```Python
